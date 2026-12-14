@@ -8,7 +8,13 @@ import Header from "./header.astro";
 
   <main class="home-page">
     <div class="home-content">
-      <div>
+      <div class="home-hero">
+        <img
+          class="home-background-logo"
+          src="/HNCancer/images/UNEQUAL-HNC_logo_small.svg"
+          alt=""
+          aria-hidden="true"
+        />
         <img
           class="home-logo"
           src="/HNCancer/images/UNEQUAL-HNC_logo.svg"
@@ -21,8 +27,8 @@ import Header from "./header.astro";
         </h1>
       </div>
       <p>
-        [Placeholder for optional tagline to communicate core
-        value/purpose/misison]
+        [Tagline - e.g., "Unravelling inequalities in head and neck cancer
+        through ..."]
       </p>
     </div>
   </main>
@@ -49,10 +55,10 @@ import Header from "./header.astro";
 
   .home-logo {
     display: block;
-    width: clamp(16rem, 45cqi, 38rem);
+    width: clamp(16rem, 35cqi, 38rem);
     height: auto;
     margin-inline: 0;
-    margin-bottom: clamp(2rem, 5cqi, 4rem);
+    margin-bottom: clamp(1.05rem, 3cqi, 2.532rem);
   }
 
   .home-title {
@@ -69,6 +75,38 @@ import Header from "./header.astro";
   }
 
   p {
-    font-size: 1.5rem;
+    font-size: clamp(1.05rem, 3cqi, 2.532rem);
+  }
+
+  body {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .home-page {
+    background: linear-gradient(
+      to bottom,
+      var(--color-header) 0%,
+      color-mix(in oklab, var(--color-surface) 99%, var(--color-slate))
+    );
+    min-height: 0;
+  }
+
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .home-background-logo {
+    position: absolute;
+    z-index: -1;
+    top: 80%;
+    right: -13%;
+    transform: translateY(-50%);
+    width: clamp(25rem, 65cqi, 65rem);
+    height: auto;
+    opacity: 0.05;
+    pointer-events: none;
   }
 </style>
