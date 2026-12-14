@@ -22,9 +22,7 @@ const navItems = [
       <div>
         <p class="header-text-small">UNEQUAL-HNC</p>
         <p class="header-text-large">
-          Head&nbspand&nbspNeck&nbspCancer <span class="header-text-emphasis"
-            >Data&nbspHub</span
-          >
+          <span class="header-text-emphasis">Data&nbspHub</span>
         </p>
       </div>
     </header>
@@ -45,17 +43,15 @@ const navItems = [
       <span aria-hidden="true"></span>
     </a>
     <div id="nav-links" class="navbar-start">
-      {
-        navItems.map(({ label, href }) => (
-          <a
-            class="navbar-item is-size-5"
-            href={href}
-            aria-current={currentPath === href ? "page" : undefined}
-          >
-            {label}
-          </a>
-        ))
-      }
+      {navItems.map(({ label, href }) => (
+        <a
+          class="navbar-item is-size-5"
+          href={href}
+          aria-current={currentPath === href ? "page" : undefined}
+        >
+          {label}
+        </a>
+      ))}
     </div>
   </nav>
 </div>

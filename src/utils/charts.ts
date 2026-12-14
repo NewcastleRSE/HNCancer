@@ -157,6 +157,7 @@ function returnAllIncidenceSeries<T extends number | string>(
 }
 
 // Helper for calculating margins, depending on amount of space needed for labels
+// (No longer used, but may be helpful for future changes)
 function computeLabelMargins(
 	allSeries: { name: string }[], minSize: number, maxSize: number
 ) {
@@ -290,7 +291,7 @@ function getTitle(args: ChartArgs | TableArgs) {
 
 // Get source text
 function getSource() {
-	let sourceText = "{bold|Source:} UNEQUAL-HNC, Head and Neck Cancer Data Dashboard ([website URL])";
+	let sourceText = "{bold|Source:} UNEQUAL-HNC, Head and Neck Cancer Data Hub ([website URL])";
 	return sourceText
 }
 
@@ -327,6 +328,7 @@ const CHART_GRID_TOP = 60;
 const CHART_GRID_BOTTOM = 165 + 50; // amount of space beneath plot
 const CHART_SUBTITLE_LINE = 16;
 const CHART_LEFT_MARGIN = 150;
+const CHART_RIGHT_MARGIN = 275;
 const CHART_LEFT_BUFFER = 0; // additional left margin buffer to align text/legends with y-axis
 const CHART_AXIS_LABEL_SIZE = 14;
 const CHART_AXIS_LABEL_WEIGHT = "normal";
@@ -529,9 +531,6 @@ function setLineChartOptions(
 	  }
 	};
 
-	// Calculate size of right margin based on label lengths
-	const rightMargin = computeLabelMargins(chartArgs.allSeries, 50, 275)
-
 	// Whether there are multiple series
 	const isMulti = chartArgs.allSeries.length > 1;
 
@@ -589,7 +588,7 @@ function setLineChartOptions(
 		],
 		grid: {
 			left: CHART_LEFT_MARGIN,
-        	right: rightMargin,
+        	right: CHART_RIGHT_MARGIN,
 			top: CHART_GRID_TOP + (CHART_SUBTITLE_LINE * nSubtitleLines),
 			bottom: CHART_GRID_BOTTOM, 
 			containLabel: false
@@ -620,7 +619,7 @@ function setLineChartOptions(
 			orient: 'horizontal',
 			padding: [
 				0,  // top
-				rightMargin, // right
+				CHART_RIGHT_MARGIN, // right
 				CHART_GRID_BOTTOM - 90,  // bottom
 				0, // left
 			]

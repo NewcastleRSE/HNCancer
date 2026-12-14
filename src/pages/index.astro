@@ -8,24 +8,28 @@ import Header from "./header.astro";
 
   <main class="home-page">
     <div class="home-content">
-      <img
-        class="home-logo"
-        src="/HNCancer/images/UNEQUAL-HNC_logo.svg"
-        alt="Logo for Unequal-HNC: Unravelling Inequalities in Head and Neck Cancer. The Q in unequal is a magnifying glass containing the silhouette of a head."
-        width="500"
-      />
-
-      <section class="introduction" aria-labelledby="home-title">
-        <h1 id="home-title">
-          [Placeholder for optional tagline to communicate core
-          value/purpose/misison]
+      <div class="home-hero">
+        <img
+          class="home-background-logo"
+          src="/HNCancer/images/UNEQUAL-HNC_logo_small.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="home-logo"
+          src="/HNCancer/images/UNEQUAL-HNC_logo.svg"
+          alt="Logo for Unequal-HNC: Unravelling Inequalities in Head and Neck Cancer. The Q in unequal is a magnifying glass containing the silhouette of a head."
+          width="500"
+        />
+        <h1 class="home-title">
+          Head and Neck Cancer{" "}
+          <span class="home-title-emphasis">Data&nbspHub</span>
         </h1>
-        <p>
-          [Placeholder for home page text - recommend 1-3 sentences of big
-          picture aims/goals/purpose of site (e.g., what you hope to achieve by
-          sharing the data).]
-        </p>
-      </section>
+      </div>
+      <p>
+        [Tagline - e.g., "Unravelling inequalities in head and neck cancer
+        through ..."]
+      </p>
     </div>
   </main>
 </Layout>
@@ -40,30 +44,69 @@ import Header from "./header.astro";
     flex-direction: column;
     gap: clamp(2rem, 5vw, 3.5rem);
     width: 100%;
-    max-width: 52rem;
+    max-width: 60rem;
     margin-inline: auto;
+    container-type: inline-size;
+  }
+
+  .home-content > div {
+    text-align: left;
   }
 
   .home-logo {
     display: block;
-    width: 100%;
-    max-width: 42rem;
+    width: clamp(16rem, 35cqi, 38rem);
     height: auto;
-    margin-inline: auto;
+    margin-inline: 0;
+    margin-bottom: clamp(1.05rem, 3cqi, 2.532rem);
   }
 
-  .introduction {
-    width: 100%;
-    max-width: 38rem;
-    margin-inline: auto;
+  .home-title {
+    font-size: clamp(3.5rem, 10cqi, 8.44rem);
+    line-height: 1.05;
+    margin: 0;
+    color: black;
+    font-weight: 400;
   }
 
-  .introduction > * + * {
-    margin-top: 1rem;
+  .home-title-emphasis {
+    color: var(--bulma-primary);
+    font-weight: 800;
   }
 
-  .introduction p {
-    font-size: 1.25rem;
-    line-height: 1.7;
+  p {
+    font-size: clamp(1.05rem, 3cqi, 2.532rem);
+  }
+
+  body {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .home-page {
+    background: linear-gradient(
+      to bottom,
+      var(--color-header) 0%,
+      color-mix(in oklab, var(--color-surface) 99%, var(--color-slate))
+    );
+    min-height: 0;
+  }
+
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .home-background-logo {
+    position: absolute;
+    z-index: -1;
+    top: 80%;
+    right: -13%;
+    transform: translateY(-50%);
+    width: clamp(25rem, 65cqi, 65rem);
+    height: auto;
+    opacity: 0.05;
+    pointer-events: none;
   }
 </style>
