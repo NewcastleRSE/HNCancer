@@ -291,7 +291,7 @@ function getTitle(args: ChartArgs | TableArgs) {
 
 // Get source text
 function getSource() {
-	let sourceText = "{bold|Source:} UNEQUAL-HNC, Head and Neck Cancer Data Dashboard ([website URL])";
+	let sourceText = "{bold|Source:} UNEQUAL-HNC, Head and Neck Cancer Data Hub ([website URL])";
 	return sourceText
 }
 
